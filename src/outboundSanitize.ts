@@ -81,7 +81,7 @@ function findTelegramSplitIndex(window: string, maxChars: number): number {
   const minimumUsefulSplit = Math.floor(maxChars * 0.45);
   for (const boundary of ['\n\n', '\n', '. ', '; ', ' ']) {
     const index = window.lastIndexOf(boundary);
-    if (index > minimumUsefulSplit) {
+    if (index > minimumUsefulSplit && index + boundary.length <= maxChars) {
       return index + boundary.length;
     }
   }
