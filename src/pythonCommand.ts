@@ -18,7 +18,7 @@ function assertSafePythonExecutable(candidate: string): string {
   if (!stat.isFile()) {
     throw new Error(`SPARK_BUILDER_PYTHON is not a file: ${resolved}`);
   }
-  accessSync(resolved, fsConstants.F_OK);
+  accessSync(resolved, process.platform === 'win32' ? fsConstants.F_OK : fsConstants.X_OK);
   return resolved;
 }
 
